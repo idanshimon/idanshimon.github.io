@@ -258,7 +258,26 @@ h1 em{font-style:normal;background:linear-gradient(95deg,var(--acc),var(--c-ai))
 .hub:hover circle.ring{transform:scale(1.06)}
 .hub.on circle.ring{stroke-width:3;transform:scale(1.07)}
 .edge{stroke:var(--line-hi);stroke-width:1.4;stroke-dasharray:4 4;transition:stroke .25s,opacity .25s}
-.edge.lit{stroke:var(--acc);stroke-width:2.2;opacity:1}
+
+/* Lively domain animations inside the Category Deck + Signal Map */
+@keyframes edgeFlow{to{stroke-dashoffset:-24}}
+.edge.lit{stroke:var(--acc);stroke-width:2.2;opacity:1;animation:edgeFlow 1.6s linear infinite}
+@keyframes scanBeam{0%{left:0%;opacity:0}12%{opacity:1}68%{left:70%;opacity:1}80%{left:70%;opacity:0}100%{left:0%;opacity:0}}
+@keyframes ratPulse{0%,100%{filter:brightness(1);box-shadow:inset 0 0 0 0 rgba(255,85,110,0)}50%{filter:brightness(1.18);box-shadow:inset 0 0 14px rgba(255,85,110,.7)}}
+@keyframes trapBlink{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.78}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.byte-strip{overflow:hidden}
+.byte-strip::after{
+  content:'';position:absolute;top:0;bottom:0;width:16px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:scanBeam 3.2s cubic-bezier(.35,.05,.25,1) infinite;
+}
+.rat-seg{animation:ratPulse 2.2s ease-in-out infinite}
+.mini-grid i.no{animation:trapBlink 1.9s ease-in-out infinite}
+.bar-f{transform-origin:left center;animation:barGrow .85s cubic-bezier(.2,.85,.25,1) both}
+.bar-t{position:relative}
+.cap-fence{position:absolute;top:-2px;bottom:-2px;left:34%;width:2px;background:var(--fg);opacity:.75}
+
 .atlas-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:12px 'IBM Plex Mono',monospace;color:var(--mut);gap:10px;flex-wrap:wrap}
 
 /* Right: Interactive Category Slideshow Deck */
@@ -465,7 +484,7 @@ footer a{color:var(--mut)}
   <!-- HYBRID INTERACTIVE STUDIO: GRAPH + SLIDESHOW -->
   <section class="studio" aria-label="Interactive domain explorer">
     <div class="panel">
-      <div class="ph"><span>Domain Signal Map</span><strong id="mapCount">ALL · 10 pieces</strong></div>
+      <div class="ph"><span>Filter by Topic</span><span style="color:var(--acc);text-transform:none;letter-spacing:.02em">dashed = cross-listed</span></div>
       <div class="atlas-wrap">
         <svg viewBox="0 0 460 280" role="img" aria-label="Interactive 4-domain graph">
           <line class="edge" data-pair="security,ai-systems" x1="115" y1="78" x2="345" y2="78"/>
@@ -509,10 +528,7 @@ footer a{color:var(--mut)}
           </g>
         </svg>
       </div>
-      <div class="atlas-foot">
-        <span>Click any hub to filter &amp; sync the live deck</span>
-        <span style="color:var(--acc)">dashed = cross-listed</span>
-      </div>
+
     </div>
 
     <div class="panel" id="deckPanel">
@@ -557,18 +573,8 @@ footer a{color:var(--mut)}
         </div>
       </div>
     </div>
-    <div class="fcontrols">
-      <div class="fzone">
-        <span class="fzone-lbl">Filter by topic</span>
-        <div class="fgroup" id="deskFilterRow">
-          <button class="fp dp on" data-d="all">All</button>
-          <button class="fp dp" data-d="security"><i style="background:var(--c-sec)"></i>Security</button>
-          <button class="fp dp" data-d="ai-systems"><i style="background:var(--c-ai)"></i>AI Systems</button>
-          <button class="fp dp" data-d="decision"><i style="background:var(--c-dec)"></i>Decision</button>
-          <button class="fp dp" data-d="cloud-econ"><i style="background:var(--c-cl)"></i>Cloud &amp; Econ</button>
-        </div>
-      </div>
-      <div class="fzone">
+    <div class="fcontrols" style="grid-template-columns:1fr">
+      <div class="fzone" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <span class="fzone-lbl">Filter by format</span>
         <div class="seg-tray">
           <button class="fp fmtp on" data-f="all">Any format</button>
@@ -737,7 +743,7 @@ const SLIDES={
     k:'Security · GGUF Supply-Chain Lab',n:'11.47 MB RAT',col:'var(--c-sec)',
     sub:'Appended after the final tensor — unread by runtimes until one edited chat template prepends PowerShell.',
     href:BASE+'gguf-model-malware/',
-    viz:`<div class="byte-strip"><span style="flex:1;background:#00d4e8;color:#05060f">HDR</span><span style="flex:1.5;background:#ff2bd6;color:#fff">TPL</span><span style="flex:5;background:#24387a;color:#dce6ff">TENSOR WEIGHTS</span><span style="flex:2.2;background:#ff556e;color:#fff">RAT TAIL</span></div>`
+    viz:`<div class="byte-strip"><span style="flex:1;background:#00d4e8;color:#05060f">HDR</span><span style="flex:1.5;background:#ff2bd6;color:#fff">TPL</span><span style="flex:5;background:#24387a;color:#dce6ff">TENSOR WEIGHTS</span><span class="rat-seg" style="flex:2.2;background:#ff556e;color:#fff">RAT TAIL</span></div>`
   },
   'ai-systems':{
     k:'AI Systems · Workingset 432-Trial Matrix',n:'34× smaller',col:'var(--c-ai)',
@@ -757,7 +763,7 @@ const SLIDES={
     sub:'A cost-center budget is a spending fence, not a reserved slice of the shared enterprise credit pool.',
     href:BASE+'ghcp-cost-centers/',
     viz:`<div class="bar-row"><span style="width:74px">Heavy team</span><div class="bar-t"><div class="bar-f" style="width:82%;background:var(--c-cl)"></div></div><span>shared pool</span></div>
-         <div class="bar-row"><span style="width:74px">Fenced team</span><div class="bar-t"><div class="bar-f" style="width:28%;background:var(--acc)"></div></div><span>capped</span></div>`
+         <div class="bar-row"><span style="width:74px">Fenced team</span><div class="bar-t"><div class="bar-f" style="width:28%;background:var(--acc)"></div><span class="cap-fence" title="Cost-center cap"></span></div><span>capped</span></div>`
   }
 };
 
@@ -792,7 +798,6 @@ function showSlide(key){
 function render(){
   syncUrl();
   const list=DATA.filter(a=>(desk==='all'||a.desks.includes(desk))&&(fmt==='all'||a.format===fmt)&&(!q||(a.title+a.dek+a.finding).toLowerCase().includes(q))).sort((a,b)=>sortDir==='desc'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
-  mapCount.textContent=`${desk==='all'?'ALL':DESK_NAMES[desk].toUpperCase()} · ${list.length} piece${list.length===1?'':'s'}`;
   document.querySelectorAll('.hub').forEach(h=>h.classList.toggle('on',h.dataset.d===desk));
   document.querySelectorAll('.desk-key').forEach(k=>k.setAttribute('aria-current',String(k.dataset.topic===desk)));
   plateReadout.textContent=desk==='all'?`All · ${list.length}`:`${DESK_NAMES[desk]} · ${list.length}`;
