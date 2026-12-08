@@ -8,7 +8,7 @@ Architecting the Future. Personal engineering writing by Idan Shimon.
 
 | Date | Article | Companions |
 |------|---------|------------|
-| 2026-12-07 | [Did someone just break internet encryption? What an attacker can actually do.](encryption-december-2026/) | Interactive threat map, Bitcoin attack anatomy, Shor retry calculator, TLS x-ray |
+| 2026-12-07 | [Did someone just break internet encryption? What an attacker can actually do.](breaking-encryption/) | Interactive threat map, Bitcoin attack anatomy, Shor retry calculator, TLS x-ray |
 | 2026-11-08 | [Decision models, Part 2: harder tests, more models](decision-models-part-2/) | [Recorded data](decision-models-part-2/data.json), [Part 1](decision-models/) |
 | 2026-10-15 | [I trained a 769-parameter gatekeeper to pick agent memory. On a frontier model, noisy search beat it.](morrow/) | [Visual beginner guide](morrow/visual-guide.html), [Interactive workflow map](morrow/map.html), [Diagnostic data](morrow/diagnostic.json) |
 | 2026-09-25 | [Not every agent step needs a generated answer](decision-models/) | [Diagnostic data](decision-models/diagnostic.json) |
