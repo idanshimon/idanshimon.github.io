@@ -256,6 +256,7 @@ code {
 table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
 th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
 th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+td code { overflow-wrap: anywhere; }
 
 /* Mobile stacked fallbacks */
 .mobile-cards { display: none; }
@@ -287,6 +288,8 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
   .prob-box { grid-template-columns: 1fr; }
   .desktop-only { display: none; }
   .mobile-cards { display: block; }
+  table { table-layout: fixed; font-size: 13px; }
+  th, td { padding: 8px 5px; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -457,43 +460,43 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
           </marker>
         </defs>
         <!-- Step 1: On-chain UTXO -->
-        <rect x="16" y="34" width="186" height="122" rx="10" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
-        <text x="30" y="58" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--text-secondary)">1. ON-CHAIN UTXO</text>
-        <text id="btc-s1-t" x="30" y="84" font-family="var(--font-head)" font-size="16" font-weight="700" fill="var(--text-primary)">P2PK Output</text>
-        <text id="btc-s1-a" x="30" y="108" font-family="var(--font-mono)" font-size="11.5" fill="var(--color-danger)">PubKey Q: VISIBLE</text>
-        <text id="btc-s1-b" x="30" y="128" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">Stored raw in script</text>
+        <rect x="12" y="34" width="194" height="122" rx="10" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
+        <text x="24" y="57" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--text-secondary)">1. ON-CHAIN UTXO</text>
+        <text id="btc-s1-t" x="24" y="83" font-family="var(--font-head)" font-size="14.5" font-weight="700" fill="var(--text-primary)">P2PK Output</text>
+        <text id="btc-s1-a" x="24" y="107" font-family="var(--font-mono)" font-size="11" fill="var(--color-danger)">PubKey Q: VISIBLE</text>
+        <text id="btc-s1-b" x="24" y="128" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">Stored raw in script</text>
 
-        <line x1="202" y1="95" x2="232" y2="95" stroke="var(--diagram-arrow)" stroke-width="2" marker-end="url(#b-arr)"/>
+        <line x1="206" y1="95" x2="222" y2="95" stroke="var(--diagram-arrow)" stroke-width="2" marker-end="url(#b-arr)"/>
 
         <!-- Step 2: Visibility Gate -->
-        <rect id="btc-s2-box" x="238" y="34" width="186" height="122" rx="10" fill="var(--danger-bg)" stroke="var(--color-danger)" stroke-width="2"/>
-        <text x="252" y="58" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--color-danger)">2. EXPOSURE WINDOW</text>
-        <text id="btc-s2-t" x="252" y="84" font-family="var(--font-head)" font-size="16" font-weight="700" fill="var(--text-primary)">Exposed At Rest</text>
-        <text id="btc-s2-a" x="252" y="108" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">Window: Unlimited</text>
-        <text id="btc-s2-b" x="252" y="128" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">No spend needed</text>
+        <rect id="btc-s2-box" x="226" y="34" width="194" height="122" rx="10" fill="var(--danger-bg)" stroke="var(--color-danger)" stroke-width="2"/>
+        <text x="238" y="57" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--color-danger)">2. EXPOSURE WINDOW</text>
+        <text id="btc-s2-t" x="238" y="83" font-family="var(--font-head)" font-size="14.5" font-weight="700" fill="var(--text-primary)">Exposed At Rest</text>
+        <text id="btc-s2-a" x="238" y="107" font-family="var(--font-mono)" font-size="11" fill="var(--text-primary)">Window: Unlimited</text>
+        <text id="btc-s2-b" x="238" y="128" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">No spend needed</text>
 
-        <line x1="424" y1="95" x2="454" y2="95" stroke="var(--diagram-arrow)" stroke-width="2" marker-end="url(#b-arr)"/>
+        <line x1="420" y1="95" x2="436" y2="95" stroke="var(--diagram-arrow)" stroke-width="2" marker-end="url(#b-arr)"/>
 
         <!-- Step 3: Shor Engine -->
-        <rect id="btc-s3-box" x="460" y="34" width="186" height="122" rx="10" fill="var(--warning-bg)" stroke="var(--color-warning)" stroke-width="2"/>
-        <text x="474" y="58" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--color-warning)">3. FUTURE SHOR RUN</text>
-        <text id="btc-s3-t" x="474" y="84" font-family="var(--font-head)" font-size="16" font-weight="700" fill="var(--text-primary)">Solve Q = d &middot; G</text>
-        <text id="btc-s3-a" x="474" y="108" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">&lt;1,200 logical qubits</text>
-        <text id="btc-s3-b" x="474" y="128" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">Verify: d&middot;G == Q (fast)</text>
+        <rect id="btc-s3-box" x="440" y="34" width="194" height="122" rx="10" fill="var(--warning-bg)" stroke="var(--color-warning)" stroke-width="2"/>
+        <text x="452" y="57" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--color-warning)">3. FUTURE SHOR RUN</text>
+        <text id="btc-s3-t" x="452" y="83" font-family="var(--font-head)" font-size="14.5" font-weight="700" fill="var(--text-primary)">Solve Q = d &middot; G</text>
+        <text id="btc-s3-a" x="452" y="107" font-family="var(--font-mono)" font-size="11" fill="var(--text-primary)">&lt;1,200 logical qubits</text>
+        <text id="btc-s3-b" x="452" y="128" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">Verify: d&middot;G == Q</text>
 
-        <line x1="646" y1="95" x2="676" y2="95" stroke="var(--diagram-arrow)" stroke-width="2" marker-end="url(#b-arr)"/>
+        <line x1="634" y1="95" x2="650" y2="95" stroke="var(--diagram-arrow)" stroke-width="2" marker-end="url(#b-arr)"/>
 
         <!-- Step 4: Outcome -->
-        <rect id="btc-s4-box" x="682" y="34" width="162" height="122" rx="10" fill="var(--danger-bg)" stroke="var(--color-danger)" stroke-width="2"/>
-        <text x="696" y="58" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--color-danger)">4. ATTACK OUTCOME</text>
-        <text id="btc-s4-t" x="696" y="84" font-family="var(--font-head)" font-size="16" font-weight="700" fill="var(--text-primary)">Forge Signature</text>
-        <text id="btc-s4-a" x="696" y="108" font-family="var(--font-mono)" font-size="11.5" fill="var(--color-danger)">Valid ECDSA spend</text>
-        <text id="btc-s4-b" x="696" y="128" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">Even 10-day QC wins</text>
+        <rect id="btc-s4-box" x="654" y="34" width="194" height="122" rx="10" fill="var(--danger-bg)" stroke="var(--color-danger)" stroke-width="2"/>
+        <text x="666" y="57" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--color-danger)">4. ATTACK OUTCOME</text>
+        <text id="btc-s4-t" x="666" y="83" font-family="var(--font-head)" font-size="14.5" font-weight="700" fill="var(--text-primary)">Forge Signature</text>
+        <text id="btc-s4-a" x="666" y="107" font-family="var(--font-mono)" font-size="11" fill="var(--color-danger)">Valid ECDSA spend</text>
+        <text id="btc-s4-b" x="666" y="128" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">Even 10-day QC wins</text>
 
         <!-- Bottom bar: Proof of Work untouched -->
-        <rect x="16" y="182" width="828" height="50" rx="8" fill="var(--accent-bg)" stroke="var(--color-accent)" stroke-width="1.5"/>
-        <text x="34" y="203" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--color-accent)">MEANWHILE &middot; PROOF OF WORK (SHA-256)</text>
-        <text x="34" y="221" font-family="var(--font-sans)" font-size="13.5" fill="var(--text-primary)">Untouched by Shor. Grover gives only a quadratic speedup, and difficulty retargeting restores the ~10 min cadence.</text>
+        <rect x="12" y="182" width="836" height="50" rx="8" fill="var(--accent-bg)" stroke="var(--color-accent)" stroke-width="1.5"/>
+        <text x="28" y="203" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--color-accent)">MEANWHILE &middot; PROOF OF WORK (SHA-256)</text>
+        <text x="28" y="221" font-family="var(--font-sans)" font-size="13.5" fill="var(--text-primary)">Untouched by Shor. Grover gives only a quadratic speedup, and difficulty retargeting restores the ~10 min cadence.</text>
       </svg>
     </div>
 
@@ -580,20 +583,20 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
           </marker>
         </defs>
         <!-- Client -> Server wire -->
-        <rect x="20" y="24" width="140" height="58" rx="8" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
-        <text x="90" y="49" text-anchor="middle" font-family="var(--font-head)" font-size="15" font-weight="700" fill="var(--text-primary)">Client (2026)</text>
-        <text id="tls-kex" x="90" y="69" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--color-danger)">X25519 only</text>
+        <rect x="14" y="24" width="176" height="58" rx="8" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
+        <text x="102" y="48" text-anchor="middle" font-family="var(--font-head)" font-size="15" font-weight="700" fill="var(--text-primary)">Client (2026)</text>
+        <text id="tls-kex" x="102" y="68" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--color-danger)">X25519 only</text>
 
-        <line x1="160" y1="53" x2="690" y2="53" stroke="var(--diagram-arrow)" stroke-width="2.5" marker-end="url(#t-arr)"/>
-        <rect x="280" y="34" width="290" height="36" rx="18" fill="var(--bg-elevated)" stroke="var(--border-default)"/>
-        <text id="tls-wire" x="425" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-primary)">Recorded Handshake + Ciphertext</text>
+        <line x1="190" y1="53" x2="660" y2="53" stroke="var(--diagram-arrow)" stroke-width="2.5" marker-end="url(#t-arr)"/>
+        <rect x="250" y="34" width="360" height="36" rx="18" fill="var(--bg-elevated)" stroke="var(--border-default)"/>
+        <text id="tls-wire" x="430" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">Recorded Handshake + Ciphertext</text>
 
-        <rect x="700" y="24" width="140" height="58" rx="8" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
-        <text x="770" y="49" text-anchor="middle" font-family="var(--font-head)" font-size="15" font-weight="700" fill="var(--text-primary)">Server (2026)</text>
-        <text x="770" y="69" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">TLS 1.3</text>
+        <rect x="670" y="24" width="176" height="58" rx="8" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
+        <text x="758" y="48" text-anchor="middle" font-family="var(--font-head)" font-size="15" font-weight="700" fill="var(--text-primary)">Server (2026)</text>
+        <text x="758" y="68" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">TLS 1.3</text>
 
         <!-- Wiretap drop down -->
-        <line x1="425" y1="70" x2="425" y2="118" stroke="var(--color-danger)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#t-arr)"/>
+        <line x1="430" y1="70" x2="430" y2="118" stroke="var(--color-danger)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#t-arr)"/>
 
         <!-- Passive recorder -->
         <rect x="36" y="124" width="276" height="82" rx="10" fill="var(--bg-surface)" stroke="var(--border-default)" stroke-width="1.5"/>
@@ -609,6 +612,11 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
         <text id="tls-res-title" x="394" y="172" font-family="var(--font-head)" font-size="15.5" font-weight="700" fill="var(--text-primary)">Session key recovered -> Plaintext leaked</text>
         <text id="tls-res-sub" x="394" y="192" font-family="var(--font-mono)" font-size="11" fill="var(--color-danger)">Forward secrecy does NOT stop ECDLP break</text>
       </svg>
+    </div>
+
+    <div class="mobile-cards" id="tls-mobile">
+      <div class="mcard"><b id="m-tls-1">1. 2026 Handshake: X25519 only</b><span id="m-tls-1d">Passive adversary records handshake and encrypted traffic to disk.</span></div>
+      <div class="mcard"><b id="m-tls-2">2. Future Break (203X): Session key recovered</b><span id="m-tls-2d">Plaintext leaked. Forward secrecy does not stop an ECDLP break.</span></div>
     </div>
 
     <div class="inspector" id="tls-inspector" aria-live="polite">
@@ -772,35 +780,35 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
     p2pk: {
       s1t: "P2PK Output", s1a: "PubKey Q: VISIBLE", s1b: "Stored raw in script", s1c: "var(--color-danger)",
       s2t: "Exposed At Rest", s2a: "Window: Unlimited", s2b: "No spend needed", s2box: "danger",
-      s3t: "Solve Q = d \u00b7 G", s3a: "<1,200 logical qubits", s3b: "Verify: d\u00b7G == Q (fast)",
+      s3t: "Solve Q = d \u00b7 G", s3a: "<1,200 logical qubits", s3b: "Verify: d\u00b7G == Q",
       s4t: "Forge Signature", s4a: "Valid ECDSA spend", s4b: "Even 10-day QC wins", s4box: "danger",
       title: "P2PK (Early / Satoshi-era outputs): Vulnerable at rest",
       tag: "EXPOSED AT REST", tagClass: "status-tag tag-danger",
-      desc: "Early Bitcoin outputs paid directly to a raw public key. Because the key sits on-chain forever, a future fault-tolerant quantum computer does not need to be fast: even a 10-day neutral-atom machine (the Oratomic/Caltech model) can recover the scalar offline and sweep the coins. Roughly 1.7 million dormant BTC sit in early exposed outputs."
+      desc: "Early Bitcoin outputs paid directly to a raw public key (what BIP-360 calls a long-exposure output). Because the key sits on-chain forever, a future fault-tolerant quantum computer does not need to be fast: even a 10-day neutral-atom machine (the Oratomic/Caltech model) can recover the scalar offline and sweep the coins. Roughly 1.7 million dormant BTC sit in early exposed outputs."
     },
     taproot: {
-      s1t: "Taproot (P2TR)", s1a: "Output Key Q: VISIBLE", s1b: "Tweaked secp256k1 key", s1c: "var(--color-danger)",
-      s2t: "Exposed At Rest", s2a: "Window: Unlimited", s2b: "Key-path is always on-chain", s2box: "danger",
-      s3t: "Solve Q = d' \u00b7 G", s3a: "Output scalar suffices", s3b: "Internal key not needed",
-      s4t: "Key-Path Spend", s4a: "Valid Schnorr signature", s4b: "Bypasses script path", s4box: "danger",
+      s1t: "Taproot (P2TR)", s1a: "Output Key Q: VISIBLE", s1b: "Tweaked secp256k1", s1c: "var(--color-danger)",
+      s2t: "Exposed At Rest", s2a: "Window: Unlimited", s2b: "Key-path on-chain", s2box: "danger",
+      s3t: "Solve Q = d' \u00b7 G", s3a: "Output scalar suffices", s3b: "No internal key needed",
+      s4t: "Key-Path Spend", s4a: "Valid Schnorr sig", s4b: "Bypasses script path", s4box: "danger",
       title: "Taproot (P2TR): Public output key is visible from creation",
       tag: "EXPOSED AT REST", tagClass: "status-tag tag-danger",
-      desc: "A Taproot output publishes a tweaked secp256k1 output key directly on-chain. Even if the owner intended to spend via a script path, recovering the scalar for that output key suffices for a valid key-path Schnorr spend. BIP-360 (P2MR) proposes removing this exposed key path."
+      desc: "A Taproot output publishes a tweaked secp256k1 output key directly on-chain. Even if the owner intended to spend via a script path, recovering the scalar for that output key suffices for a valid key-path Schnorr spend. BIP-360 (Pay-to-Merkle-Root / P2MR) proposes removing this exposed key path."
     },
     p2wpkh: {
       s1t: "Fresh P2PKH / P2WPKH", s1a: "Only Hash(Q) on-chain", s1b: "PubKey Q is HIDDEN", s1c: "var(--color-accent)",
       s2t: "Hidden Until Spend", s2a: "Window: Mempool race", s2b: "Only after broadcast", s2box: "safe",
-      s3t: "Must beat next block", s3a: "Need fast QC + retries", s3b: "Confirm competing tx",
-      s4t: "Hard Race Window", s4a: "No offline attack", s4b: "10-day QC cannot win", s4box: "warn",
+      s3t: "Beat Next Block", s3a: "Need fast QC + retries", s3b: "Confirm rival tx",
+      s4t: "Short-Exposure Race", s4a: "No offline attack", s4b: "10-day QC cannot win", s4box: "warn",
       title: "Fresh P2PKH / P2WPKH: Public key stays hidden until you spend",
       tag: "ON-SPEND RACE ONLY", tagClass: "status-tag tag-safe",
-      desc: "Standard SegWit and legacy hash addresses commit only to a hash of the public key. While unspent and never reused, Shor has no public key to attack. When you broadcast a spend, the public key appears in the mempool, creating a race to recover the key and get a conflicting transaction confirmed before yours."
+      desc: "Standard SegWit and legacy hash addresses commit only to a hash of the public key. While unspent and never reused, Shor has no public key to attack. When you broadcast a spend, the public key appears in the mempool (a short-exposure attack in BIP-360 terms), creating a race to recover the key and get a conflicting transaction confirmed first."
     },
     reused: {
-      s1t: "Reused P2PKH / P2WPKH", s1a: "PubKey Q: LEAKED", s1b: "Revealed in prior spend", s1c: "var(--color-danger)",
-      s2t: "Downgraded to At-Rest", s2a: "Window: Unlimited", s2b: "Hash shield is gone", s2box: "danger",
-      s3t: "Solve Q = d \u00b7 G", s3a: "Offline computation", s3b: "Same key controls balance",
-      s4t: "Forge Signature", s4a: "Drain remaining UTXOs", s4b: "Preventable today", s4box: "danger",
+      s1t: "Reused Address", s1a: "PubKey Q: LEAKED", s1b: "Exposed in prior spend", s1c: "var(--color-danger)",
+      s2t: "Now At-Rest Risk", s2a: "Window: Unlimited", s2b: "Hash shield is gone", s2box: "danger",
+      s3t: "Solve Q = d \u00b7 G", s3a: "Offline computation", s3b: "Same key owns funds",
+      s4t: "Forge Signature", s4a: "Drain remaining coins", s4b: "Preventable today", s4box: "danger",
       title: "Reused Address: Previous spend permanently exposes the public key",
       tag: "EXPOSED AT REST", tagClass: "status-tag tag-danger",
       desc: "A public-key hash hides the key only until the first spend from that address. Once you spend once and later receive more coins to the same address, the public key is already permanently recorded in blockchain history, downgrading the remaining balance to at-rest exposure."
@@ -821,14 +829,14 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
     },
     hybrid: {
       kex: "X25519 + ML-KEM-768", kexColor: "var(--color-accent)",
-      wire: "Hybrid Handshake (RFC 10024) + Ciphertext",
+      wire: "Hybrid Handshake (RFC 10024)",
       boxFill: "var(--accent-bg)", boxStroke: "var(--color-accent)",
       eyebrow: "STEP 2 \u00b7 FUTURE BREAK (203X)",
-      resTitle: "X25519 falls, ML-KEM-768 holds -> Still locked",
+      resTitle: "X25519 falls, ML-KEM-768 holds -> Locked",
       resSub: "Attacker must break BOTH primitives to read traffic",
       title: "Hybrid PQC TLS 1.3: Recorded traffic stays opaque",
       tag: "PROTECTED", tagClass: "status-tag tag-safe",
-      desc: "Hybrid key exchange combines classical X25519 with post-quantum ML-KEM-768 so both secrets feed the session key. Even if classical 256-bit curves fall, the recorded ciphertext remains protected by ML-KEM. Remember: this protects session confidentiality, not server certificates or firmware signatures."
+      desc: "Hybrid key exchange (RFC 10024, Standards Track, August 2026) combines classical X25519 with post-quantum ML-KEM-768 so both secrets feed the session key. Even if classical 256-bit curves fall, the recorded ciphertext remains protected by ML-KEM. Remember: this protects session confidentiality, not server certificates or firmware signatures."
     }
   };
 
@@ -928,6 +936,10 @@ th { font-family: var(--font-head); font-weight: 600; color: var(--text-secondar
     setText('tls-res-eyebrow', m.eyebrow, m.kexColor);
     setText('tls-res-title', m.resTitle);
     setText('tls-res-sub', m.resSub, m.kexColor);
+    setText('m-tls-1', '1. 2026 Handshake: ' + m.kex);
+    setText('m-tls-1d', m.wire + ' recorded to disk by a passive wiretapper.');
+    setText('m-tls-2', '2. Future Break (203X): ' + m.resTitle);
+    setText('m-tls-2d', m.resSub);
 
     var t = document.getElementById('tls-title');
     var g = document.getElementById('tls-tag');
