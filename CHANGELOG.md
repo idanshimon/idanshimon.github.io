@@ -6,6 +6,7 @@ Publication history for Beyond AI (idanshimon.github.io). Newest first.
 
 ### Published
 
+- **[The model was the malware: inside the Mir2k / ollie GGUF campaign](gguf-model-malware/)**: defensive teardown of the November 2026 Hugging Face GGUF supply-chain campaign (11.47 MB Windows RAT appended past the final tensor, armed days later via a chat-template edit). Includes a 4-scenario live attack simulator, animated GGUF byte map, stdlib Gate-2 tail checker, sandboxed Jinja template-diff script, agent pre-exec guard, and Defender XDR KQL hunt.
 - **[Did someone just break internet encryption? What an attacker can actually do.](breaking-encryption-december-2026/)**: an offensive-security teardown of the December 2026 NSA advisory (PP-26-4956), Anthropic's Lean-4-formalized lattice papers, and Google Quantum AI's March 2026 Bitcoin resource estimates (arXiv:2603.28846). Ships with interactive inline SVG diagrams (the three-door threat map, Bitcoin output-type attack anatomy, Shor's retry-probability calculator, and a TLS Harvest-Now-Decrypt-Later x-ray), a primitive-by-primitive status matrix, migration timeline, social preview card, and verified primary citations.
 
 ## 2026-11-09 · Homepage refresh
