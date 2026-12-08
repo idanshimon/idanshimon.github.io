@@ -2,6 +2,12 @@
 
 Publication history for Beyond AI (idanshimon.github.io). Newest first.
 
+## 2026-12-07
+
+### Published
+
+- **[Did someone just break internet encryption? A hacker's map of December 2026](encryption-december-2026/)**: an offensive-security teardown of the December 2026 NSA advisory (PP-26-4956), Anthropic's Lean-4-formalized lattice papers, and Google Quantum AI's March 2026 Bitcoin resource estimates (arXiv:2603.28846). Ships with interactive inline SVG diagrams (the three-door threat map, Bitcoin output-type attack anatomy, Shor's retry-probability calculator, and a TLS Harvest-Now-Decrypt-Later x-ray), a primitive-by-primitive status matrix, migration timeline, social preview card, and verified primary citations.
+
 ## 2026-11-09 · Homepage refresh
 - New headline, glowing trap squares with hover details, a wall of article cards, and fade-in on scroll.
 
