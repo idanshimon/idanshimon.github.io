@@ -1197,7 +1197,7 @@ figcaption {
       <p>The three highlighted cells:</p>
       <ul>
         <li><strong>Opus 5.5 default on build (minimal harness):</strong> It passed all 12 hidden requirements, so its hidden score is 100%, but it ended the CLI turn with one of its own tests failing. It wrote "I'll have main look up time.time at call time" and stopped without making the edit. With <code>high</code> reasoning, its own tests were green.</li>
-        <li><strong>Gemini 4 Neon xhigh on hard (minimal harness):</strong> It scored 0/9. Its third request spent all 32,000 output tokens on reasoning and never wrote the file. Inside Copilot CLI, the same model at <code>xhigh</code> passed 9/9 in 611 seconds, the slowest task run in the benchmark.</li>
+        <li><strong>Gemini 4 Neon xhigh on hard (minimal harness):</strong> It scored 0/9 at the original 32,000-token cap. Its last response spent the full budget on reasoning and never wrote the file. Copilot CLI passed 9/9 in about 10 minutes. A <a href="#neon-output-cap">separate run with a higher cap</a> also passed in the minimal harness.</li>
         <li><strong>Qwen4 Q4 high on hard (Copilot CLI):</strong> It scored 8/9 and failed the speed test (<code>R8</code>), while its own tests stayed green. In the minimal harness, Qwen4 passed 9/9.</li>
       </ul>
       <p>Test suite sizes differed even when every model caught 9/9 mutants. In the minimal harness, Qwen4 wrote 34 tests while GPT-6.2 Sol wrote 8.</p>
@@ -1753,7 +1753,7 @@ figcaption {
     </div>
     <section class="prose">
       <p>Twelve of thirteen graded runs passed all nine checks. In the minimal harness, Qwen and Opus 5.5 default both cost about 17¢ to run. Opus finished in about a minute; Qwen took about ten. That matters if you are waiting to review the result. Renting the GPU for the full snake session, including startup, cost an estimated 44¢ before storage.</p>
-      <p>Gemini 4 Neon at <code>xhigh</code> hit the response limit in the minimal harness and never wrote the game file. The same model and setting passed in Copilot CLI.</p>
+      <p>Gemini 4 Neon at <code>xhigh</code> hit the response limit in the minimal harness and never wrote the game file. The same model and reasoning setting passed in Copilot CLI and in a <a href="#neon-output-cap">separate minimal-harness run with a higher cap</a>.</p>
     </section>
 
     <section class="prose" id="hydrafusion">
@@ -1770,7 +1770,7 @@ figcaption {
         <table style="min-width:0" aria-label="Selected results by harness">
           <thead><tr><th scope="col">Run</th><th scope="col" style="white-space:normal">Minimal harness</th><th scope="col" style="white-space:normal">Copilot CLI</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Neon xhigh: hard task and Snake</th><td>0/9 on both</td><td>9/9 on both</td></tr>
+            <tr><th scope="row">Neon xhigh: hard task and Snake</th><td>0/9 on both at 32k. <a href="#neon-output-cap">64k follow-up</a></td><td>9/9 on both</td></tr>
             <tr><th scope="row">Qwen high: hard task</th><td>9/9</td><td>8/9, missed the speed requirement</td></tr>
             <tr><th scope="row">Qwen high: Snake</th><td>9/9 in about 10 minutes</td><td>9/9 in about 6 minutes</td></tr>
             <tr><th scope="row">Opus 5.5 high: all five tasks</th><td>Passed all five, about $0.62</td><td>Passed all five, about $1.82</td></tr>
@@ -1778,13 +1778,29 @@ figcaption {
         </table>
       </div>
       <p>Copilot CLI was not simply faster or better. Qwen finished Snake sooner, yet its hard-task solution missed a performance requirement. Neon xhigh produced working code for two tasks it failed in the minimal runner. Opus high passed in both, but its estimated cost was about three times higher in Copilot CLI.</p>
-      <p>If you are choosing a coding agent, test the model in the tool you actually use. These were single runs, and the setups differ in instructions, tools and response limits. The comparison shows where results changed, not which difference caused the change.</p>
+      <p>If you are choosing a coding agent, test the model in the tool you actually use. The original comparison used one run per setup and task. The harnesses differ in instructions, tools and response limits, so the side-by-side results do not isolate any one cause.</p>
+    </section>
+
+    <section class="prose" id="neon-output-cap">
+      <h2>What happened when we doubled Neon’s output cap?</h2>
+      <p>Neon xhigh passed both tasks in the minimal harness with a 64,000-token cap per response. At 32,000, it hit the cap and produced no file on either task, both in the original run and in a fresh repeat. Reasoning counts toward the cap.</p>
+      <div class="table-wrap">
+        <table style="min-width:0" aria-label="Neon xhigh results by response cap">
+          <thead><tr><th scope="col">Task</th><th scope="col">32k</th><th scope="col">64k</th><th scope="col" style="white-space:normal">64k time and estimated cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IntervalSet</th><td>0/9</td><td>9/9</td><td>About 15 min, $1.97</td></tr>
+            <tr><th scope="row">3D Snake</th><td>0/9</td><td>9/9</td><td>About 10 min, $1.26</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>IntervalSet used about 44,500 tokens in one response. That response could not fit under the old cap. Snake passed with every response under 32,000 tokens, so this run does not show that it needed the extra room.</p>
+      <p>We used fresh sessions and kept the tasks, tools, graders and reasoning setting the same. The 64k runs cost about $3.23 combined. They are separate from the original scores and charts.</p>
     </section>
 
     <section class="prose">
       <h2>What this benchmark does not tell you</h2>
       <ul>
-        <li><strong>No repeats:</strong> Each model ran each task once. There are no variance numbers, so small time differences are noise.</li>
+        <li><strong>Limited repeats:</strong> The main comparison used one run per model setting, harness and task. The Neon follow-up tested two failures, not how often each setup succeeds. Small time differences are not enough to rank the models.</li>
         <li><strong>Task ceiling:</strong> These are small, well-specified Python jobs. Most models scored 100%, so this benchmark cannot rank the frontier models against each other on quality. It only shows whether a local model clears the same bar.</li>
         <li><strong>Assumed and moving prices:</strong> The $0.01 per AI unit rate is a stated assumption from the GitHub AI credit list rate. Azure Spot prices change over time.</li>
         <li><strong>Different concurrency:</strong> The frontier models ran in parallel with each other. Qwen4 ran alone on its A100 GPU.</li>
