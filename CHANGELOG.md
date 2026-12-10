@@ -2,6 +2,12 @@
 
 Publication history for Beyond AI (idanshimon.github.io). Newest first.
 
+## 2026-12-10
+
+### Published
+
+- **[Is 2027 finally ready for local models?](local-models-2027/)**: a clean-session coding benchmark. The original Qwen4-35B-A3B (Q4, llama.cpp) on one rented A100 ran against Claude Opus 5.5, GPT-6.2 Sol and Gemini 4 Neon on 4 coding tasks with hidden graders, in a minimal harness and in GitHub Copilot CLI. The post reports time and cost per feature, tokens, quality, and the GPU operations log. Site designed by Gemini 4 Neon (xhigh). Data and code: [qwen4-bench](https://github.com/idanshimon/qwen4-bench).
+
 ## 2026-12-07
 
 ### Published

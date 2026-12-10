@@ -8,6 +8,7 @@ Architecting the Future. Personal engineering writing by Idan Shimon.
 
 | Date | Article | Companions |
 |------|---------|------------|
+| 2026-12-10 | [Is 2027 finally ready for local models?](local-models-2027/) | [qwen4-bench repo](https://github.com/idanshimon/qwen4-bench): harness, graders, raw transcripts |
 | 2026-12-07 | [The model was the malware: inside the Mir2k / ollie GGUF campaign](gguf-model-malware/) | Live attack simulator, GGUF byte map, [gguf-intake-guard repo](https://github.com/idanshimon/gguf-intake-guard) |
 | 2026-12-07 | [Did someone just break internet encryption? What an attacker can actually do.](breaking-encryption-december-2026/) | Interactive threat map, Bitcoin attack anatomy, Shor retry calculator, TLS x-ray |
 | 2026-11-08 | [Decision models, Part 2: harder tests, more models](decision-models-part-2/) | [Recorded data](decision-models-part-2/data.json), [Part 1](decision-models/) |
