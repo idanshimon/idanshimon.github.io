@@ -961,7 +961,7 @@ figcaption {
 
     <section class="prose">
       <h2>What we ran</h2>
-      <p>The code, graders and full results are in the <a href="https://github.com/idanshimon/qwen4-bench">benchmark repository</a>.</p>
+      <p>Code, graders, pinned model hashes and raw transcripts are in the <a href="https://github.com/idanshimon/qwen4-bench">benchmark repository</a>.</p>
 
       <div class="table-wrap">
         <table>
@@ -970,7 +970,7 @@ figcaption {
               <th>Model</th>
               <th>Served via</th>
               <th>Reasoning</th>
-              <th>Details</th>
+              <th>Notes</th>
             </tr>
           </thead>
           <tbody>
@@ -978,25 +978,25 @@ figcaption {
               <td><span class="model-name">Qwen4-35B-A3B</span><span class="sub">Local open model</span></td>
               <td><code>llama.cpp</code> server<span class="sub">CUDA container</span></td>
               <td><code>high</code><span class="sub">template default</span></td>
-              <td>Original Qwen weights, <code>ggml-org</code> GGUF <code>Q4_K_M</code>, pinned rev <code>a13293c</code> (SHA-256 verified on all 3 files). MoE: 35B total, ~3B active per token, 262,144 context, all layers on GPU (~108 tokens/s).</td>
+              <td>Original weights, <code>ggml-org</code> GGUF <code>Q4_K_M</code>. MoE (35B total, ~3B active), 262k context, all layers on GPU (~108 tok/s).</td>
             </tr>
             <tr>
               <td><span class="model-name">Claude Opus 5.5</span></td>
               <td>GitHub Copilot API</td>
-              <td>API default, and <code>high</code><span class="sub">16k thinking budget</span></td>
-              <td>Run twice in each harness: once at API default, once with extended thinking budget set to 16,000 tokens.</td>
+              <td>Default, and <code>high</code><span class="sub">16k thinking budget</span></td>
+              <td>Two runs per harness.</td>
             </tr>
             <tr>
               <td><span class="model-name">GPT-6.2 Sol</span></td>
               <td>GitHub Copilot API</td>
               <td><code>high</code></td>
-              <td>Run once per harness with reasoning effort set to <code>high</code>.</td>
+              <td>One run per harness.</td>
             </tr>
             <tr>
               <td><span class="model-name">Gemini 4 Neon</span></td>
               <td>GitHub Copilot API</td>
               <td><code>high</code>, and <code>xhigh</code></td>
-              <td>Run twice in each harness at two reasoning effort levels.</td>
+              <td>Two runs per harness.</td>
             </tr>
           </tbody>
         </table>
@@ -1005,46 +1005,46 @@ figcaption {
       <div class="card-grid-3">
         <div class="card card-accent">
           <p class="card-title">Hardware <span class="card-tag">1x A100</span></p>
-          <p>Azure <code>NC24ads_A100_v4</code> in Sweden Central: 1x NVIDIA A100 80GB, 24 vCPU, 220 GB RAM.</p>
-          <p>Live retail price at run time: Spot <strong>$1.031/hour</strong> (used here); pay-as-you-go <strong>$4.775/hour</strong>. Private access over Tailscale, no public IP.</p>
+          <p>Azure <code>NC24ads_A100_v4</code> (1x NVIDIA A100 80GB).</p>
+          <p>Live retail price: Spot <strong>$1.031/hr</strong> (used here); pay-as-you-go <strong>$4.775/hr</strong>.</p>
         </div>
         <div class="card">
           <p class="card-title">Minimal harness <span class="card-tag">bench.py</span></p>
-          <p>About 200 lines of Python. One fixed 3-sentence system prompt, three tools (<code>bash</code>, <code>write_file</code>, <code>read_file</code>), cap of 40 tool calls per turn, fresh workspace per task, nothing else in context.</p>
-          <p>The turn ends when the model stops calling tools. No nudging and no hidden retries.</p>
+          <p>~200 lines of Python: fixed 3-sentence prompt, three tools (<code>bash</code>, <code>write_file</code>, <code>read_file</code>), 40-call cap, fresh workspace per task.</p>
+          <p>Stops when the model stops calling tools. No nudging or hidden retries.</p>
         </div>
         <div class="card">
           <p class="card-title">GitHub Copilot CLI <span class="card-tag">1.0.124</span></p>
-          <p>The real product agent, reset cleanly per task: empty Copilot home directory, no user config, no MCP servers, no skills, no plugins, no memories, custom instructions off, built-in MCP servers off, memory off, fresh scratch workspace per task.</p>
-          <p>The 3 build features continue one session. Qwen4 ran via its bring-your-own-model setting, pointed at our <code>llama.cpp</code> server.</p>
+          <p>Clean per-task reset: empty home directory, no user config, custom instructions, MCP servers, skills, plugins, or memory.</p>
+          <p>Build turns share one session. Qwen4 ran via BYOM pointed at <code>llama.cpp</code>.</p>
         </div>
       </div>
     </section>
 
     <section class="prose">
       <h2>The four jobs</h2>
-      <p>Every model ran the same four Python tasks in both harnesses. All graders were hidden from the models.</p>
+      <p>Every model ran the same four Python tasks in both harnesses against hidden graders.</p>
 
       <div class="card-grid-2">
         <div class="card">
           <p class="card-title">1. build <span class="card-tag">12 tests</span></p>
-          <p>Build a JSON key-value store across 3 feature turns. <strong>F1 core</strong> (<code>R1-R5</code>): set/get, delete, sorted prefix keys, persistence, atomic writes. <strong>F2 expiry</strong> (<code>R6-R8</code>): ttl, injected clock, purge. <strong>F3 CLI</strong> (<code>R9-R12</code>).</p>
-          <p>Graded by 12 hidden tests (one per requirement) plus whether the model's own tests are green at the end.</p>
+          <p>JSON key-value store across 3 turns: <strong>F1</strong> core CRUD and atomic writes (<code>R1-R5</code>), <strong>F2</strong> TTL and purge (<code>R6-R8</code>), <strong>F3</strong> CLI (<code>R9-R12</code>).</p>
+          <p>Graded on 12 hidden tests plus whether the model's own tests pass.</p>
         </div>
         <div class="card">
           <p class="card-title">2. fix <span class="card-tag">12 tests</span></p>
-          <p>Repair a small text module with 4 planted bugs and failing tests. The model may not edit the tests.</p>
-          <p>Graded by 12 hidden tests.</p>
+          <p>Repair 4 planted bugs in a text module without editing the failing tests.</p>
+          <p>Graded on 12 hidden tests.</p>
         </div>
         <div class="card">
           <p class="card-title">3. test <span class="card-tag">9 mutants</span></p>
           <p>Write a <code>pytest</code> suite for a correct money module.</p>
-          <p>The suite must pass on the real code. The score is how many of 9 hand-made broken versions (mutants) it catches.</p>
+          <p>Must pass on real code; scored on how many of 9 broken mutants it catches.</p>
         </div>
         <div class="card">
           <p class="card-title">4. hard <span class="card-tag">9 tests</span></p>
-          <p>Build an <code>IntervalSet</code> with merge/split, set operations, gaps, and an <code>O(log n)</code> requirement.</p>
-          <p>Graded by 9 hidden tests, including 300 randomized comparisons with a brute-force model and a speed test (40,000 intervals within 6 seconds).</p>
+          <p>Build an <code>O(log n)</code> <code>IntervalSet</code> with merge, split, set ops, and gaps.</p>
+          <p>Graded on 9 hidden tests, including 300 randomized checks and 40,000 intervals in under 6 seconds.</p>
         </div>
       </div>
     </section>
@@ -1194,13 +1194,13 @@ figcaption {
         </div>
       </div>
 
-      <p>The three highlighted cells:</p>
+      <p>The three exceptions:</p>
       <ul>
-        <li><strong>Opus 5.5 default on build (minimal harness):</strong> It passed all 12 hidden requirements, so its hidden score is 100%, but it ended the CLI turn with one of its own tests failing. It wrote "I'll have main look up time.time at call time" and stopped without making the edit. With <code>high</code> reasoning, its own tests were green.</li>
-        <li><strong>Gemini 4 Neon xhigh on hard (minimal harness):</strong> It scored 0/9 at the original 32,000-token cap. Its last response spent the full budget on reasoning and never wrote the file. Copilot CLI passed 9/9 in about 10 minutes. A <a href="#neon-output-cap">separate run with a higher cap</a> also passed in the minimal harness.</li>
-        <li><strong>Qwen4 Q4 high on hard (Copilot CLI):</strong> It scored 8/9 and failed the speed test (<code>R8</code>), while its own tests stayed green. In the minimal harness, Qwen4 passed 9/9.</li>
+        <li><strong>Opus 5.5 default on build (minimal):</strong> Passed all 12 hidden tests, but stopped with one of its own tests still failing. At <code>high</code> reasoning, its own tests passed.</li>
+        <li><strong>Gemini 4 Neon xhigh on hard (minimal):</strong> Hit the 32,000-token response cap while reasoning and never wrote the file. It passed 9/9 in Copilot CLI and in a <a href="#harness-comparison">64k-cap follow-up</a>.</li>
+        <li><strong>Qwen4 Q4 high on hard (Copilot CLI):</strong> Passed its own tests but failed hidden speed test <code>R8</code> (8/9). It passed 9/9 in the minimal harness.</li>
       </ul>
-      <p>Test suite sizes differed even when every model caught 9/9 mutants. In the minimal harness, Qwen4 wrote 34 tests while GPT-6.2 Sol wrote 8.</p>
+      <p>Test suite sizes varied even at 9/9 mutants: in the minimal harness, Qwen4 wrote 34 tests while GPT-6.2 Sol wrote 8.</p>
     </section>
 
     <section class="prose">
@@ -1557,8 +1557,7 @@ figcaption {
 
     <section class="prose">
       <h3>Marginal cost vs the GPU bill</h3>
-      <p>At the Spot rate, the time Qwen spent on the first four jobs cost about $0.28 across both harnesses.</p>
-      <p>Azure charges for the whole time the VM is running, including startup and idle time. That brought the estimated compute bill to $0.98 before disk charges.</p>
+      <p>Active GPU time for Qwen4 across both harnesses cost about $0.28 at Spot rates. Including startup, idle time, and a Spot restart (~57 minutes total uptime), the VM compute bill was $0.98 before disk charges.</p>
 
       <div class="stat-strip">
         <div class="stat-box">
@@ -1578,18 +1577,17 @@ figcaption {
         </div>
       </div>
 
-      <p>At Spot pricing, the real $0.98 bill for both runs still beat Opus 5.5 <code>high</code> across both harnesses ($1.57 combined) and even beat a single Copilot CLI run of Opus 5.5 <code>high</code> ($1.14). It cost more than GPT-6.2 Sol <code>high</code> across both harnesses ($0.70 combined). At pay-as-you-go ($4.54), renting the A100 cost more than running Opus 5.5 <code>high</code> ($1.57) or Gemini 4 Neon <code>high</code> ($3.53) across both harnesses.</p>
-      <p>Storage is billed separately, even when the VM is stopped.</p>
+      <p>At Spot pricing, that $0.98 bill still beat Opus 5.5 <code>high</code> across both harnesses ($1.57), though GPT-6.2 Sol <code>high</code> was cheaper ($0.70). At pay-as-you-go ($4.54), renting the A100 cost more than Opus 5.5 <code>high</code> or Gemini 4 Neon <code>high</code> ($3.53). Storage bills separately even when stopped.</p>
     </section>
 
     <section class="prose">
       <h2>Where the local model struggled</h2>
-      <p>On the three easier tasks, Qwen4 looked much like a frontier model. On the hard task and in operations, four real gaps showed up.</p>
+      <p>On the three easier tasks, Qwen4 behaved like a frontier model. On the hard task and in operations, four gaps showed up.</p>
       <ul>
-        <li><strong>More steps on the hard task:</strong> In the minimal harness, Qwen4 needed 28 requests to complete <code>IntervalSet</code>. Opus 5.5 high and GPT-6.2 Sol high needed four each.</li>
-        <li><strong>The Copilot CLI speed-test failure:</strong> Inside Copilot CLI, Qwen4 scored 8/9 on <code>hard</code>. Its own tests passed, but it failed hidden test <code>R8</code> (40,000 intervals within 6 seconds). In the minimal harness, Qwen4 passed 9/9.</li>
-        <li><strong>Cold starts:</strong> The Q8 build did not finish loading, so the benchmark used the original Q4 build instead. Startup time is included in the session cost, not the task cost.</li>
-        <li><strong>Interrupted run:</strong> The Spot VM shut down mid-benchmark. One task had to be rerun.</li>
+        <li><strong>Step count on the hard task:</strong> Qwen4 needed 28 requests in the minimal harness to finish <code>IntervalSet</code>; Opus 5.5 high and GPT-6.2 Sol high needed four.</li>
+        <li><strong>Speed regression in Copilot CLI:</strong> Qwen4 passed 9/9 in the minimal harness, but missed hidden speed test <code>R8</code> inside Copilot CLI.</li>
+        <li><strong>Cold starts:</strong> Container and weight loading add minutes of billed VM uptime that do not appear in per-task cost.</li>
+        <li><strong>Spot eviction:</strong> The Spot VM shut down mid-benchmark and one task had to be rerun.</li>
       </ul>
     </section>
 
@@ -1681,8 +1679,8 @@ figcaption {
 
     <section class="prose" id="snake">
       <h2>Bonus round: build a 3D snake game</h2>
-      <p>After the four jobs, we gave every model one more prompt in a fresh session: build a playable 3D Snake in one <code>index.html</code>. The game had to draw with WebGL written from scratch, with no libraries and no network. It needed a 10&times;10&times;10 grid, arrow keys plus W and S, mouse drag to rotate, and a small <code>window.game</code> hook so a script can play it.</p>
-      <p>The browser grader checked nine requirements. The screenshots show each working game after the same script steered the snake to eat three pieces of food. The cards show which runs passed and what they cost. The <a href="https://github.com/idanshimon/qwen4-bench/blob/main/results/snake3d.json">benchmark data</a> has the detailed breakdown.</p>
+      <p>One more prompt in a fresh session: build a playable 3D Snake in a single <code>index.html</code> using raw WebGL (no libraries, no network), on a 10&times;10&times;10 grid, with arrow + W/S controls, mouse drag rotation, and a <code>window.game</code> hook for automated play.</p>
+      <p>Each screenshot below was captured after the same script steered the snake to eat three pieces of food against nine browser checks (<a href="https://github.com/idanshimon/qwen4-bench/blob/main/results/snake3d.json">full data</a>).</p>
     </section>
     <div class="snake-grid">
 <figure class="snake-card">
@@ -1752,96 +1750,66 @@ figcaption {
 </figure>
     </div>
     <section class="prose">
-      <p>Twelve of thirteen graded runs passed all nine checks. In the minimal harness, Qwen and Opus 5.5 default both cost about 17¢ to run. Opus finished in about a minute; Qwen took about ten. That matters if you are waiting to review the result. Renting the GPU for the full snake session, including startup, cost an estimated 44¢ before storage.</p>
-      <p>Gemini 4 Neon at <code>xhigh</code> hit the response limit in the minimal harness and never wrote the game file. The same model and reasoning setting passed in Copilot CLI and in a <a href="#neon-output-cap">separate minimal-harness run with a higher cap</a>.</p>
+      <p>Twelve of thirteen runs passed all nine checks. In the minimal harness, Qwen4 and Opus 5.5 default both cost about 17¢, but Opus finished in one minute while Qwen4 took ten. Including VM startup, the full Snake GPU session cost an estimated 44¢ before storage.</p>
+      <p>Only Gemini 4 Neon <code>xhigh</code> failed in the minimal harness (hitting the 32k response cap before writing the file); it passed in Copilot CLI and in a <a href="#harness-comparison">64k-cap follow-up</a>.</p>
     </section>
 
     <section class="prose" id="hydrafusion">
       <h2>What if Copilot chooses the model?</h2>
-      <p>GitHub Copilot HydraFusion (Research Preview) ran the same five tasks in Copilot CLI. It used a single-model route for build, fix and test-writing, and a cascade for the hard task and Snake. It cleared every check on four tasks; its test suite caught eight of nine mutations.</p>
-      <p>Estimated usage across the five graded attempts was $0.80. In the same CLI, GPT-6.2 Sol high cleared every check for about $0.69, while Opus 5.5 high did so for about $1.82. Routing was cheaper than Opus in this run, but not cheaper than the best fixed-model option we measured.</p>
-      <p>Snake passed all nine checks on a fresh retry. The first attempt produced a draft, but the review failed and the repair model was rejected as unavailable. That attempt is excluded from the score and added about $0.22 in reported usage value, bringing the total to about $1.02 including the retry.</p>
+      <p>GitHub Copilot HydraFusion (Research Preview) ran the same five tasks in Copilot CLI, routing simpler jobs to a single model and cascading on the hard task and Snake. It cleared four tasks and caught 8/9 mutants on <code>test</code>.</p>
+      <p>Estimated usage across the five graded attempts was $0.80 ($1.02 including one failed Snake attempt where the repair model was unavailable, before a clean retry). That beat Opus 5.5 high ($1.82) in the same CLI, but cost more than fixed GPT-6.2 Sol high ($0.69).</p>
     </section>
 
     <section class="prose" id="harness-comparison">
       <h2>What changed in Copilot CLI?</h2>
-      <p>We used the same tasks and graders with two setups: a small runner with three tools, and GitHub Copilot CLI with its own instructions and coding tools. The model name stayed the same, but the results did not.</p>
+      <p>Same models, same tasks, same graders, different harness. Switching from the 3-tool runner to GitHub Copilot CLI changed both scores and cost:</p>
       <div class="table-wrap">
         <table style="min-width:0" aria-label="Selected results by harness">
           <thead><tr><th scope="col">Run</th><th scope="col" style="white-space:normal">Minimal harness</th><th scope="col" style="white-space:normal">Copilot CLI</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Neon xhigh: hard task and Snake</th><td>0/9 on both at 32k. <a href="#neon-output-cap">64k follow-up</a></td><td>9/9 on both</td></tr>
-            <tr><th scope="row">Qwen high: hard task</th><td>9/9</td><td>8/9, missed the speed requirement</td></tr>
-            <tr><th scope="row">Qwen high: Snake</th><td>9/9 in about 10 minutes</td><td>9/9 in about 6 minutes</td></tr>
-            <tr><th scope="row">Opus 5.5 high: all five tasks</th><td>Passed all five, about $0.62</td><td>Passed all five, about $1.82</td></tr>
+            <tr><th scope="row">Neon xhigh: hard task and Snake</th><td>0/9 on both at 32k cap</td><td>9/9 on both</td></tr>
+            <tr><th scope="row">Qwen high: hard task</th><td>9/9</td><td>8/9, missed speed test</td></tr>
+            <tr><th scope="row">Qwen high: Snake</th><td>9/9 in ~10 min</td><td>9/9 in ~6 min</td></tr>
+            <tr><th scope="row">Opus 5.5 high: all five tasks</th><td>Passed all five, ~$0.62</td><td>Passed all five, ~$1.82</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Copilot CLI was not simply faster or better. Qwen finished Snake sooner, yet its hard-task solution missed a performance requirement. Neon xhigh produced working code for two tasks it failed in the minimal runner. Opus high passed in both, but its estimated cost was about three times higher in Copilot CLI.</p>
-      <p>If you are choosing a coding agent, test the model in the tool you actually use. The original comparison used one run per setup and task. The harnesses differ in instructions, tools and response limits, so the side-by-side results do not isolate any one cause.</p>
-    </section>
-
-    <section class="prose" id="neon-output-cap">
-      <h2>What happened when we doubled Neon’s output cap?</h2>
-      <p>Neon xhigh passed both tasks in the minimal harness with a 64,000-token cap per response. At 32,000, it hit the cap and produced no file on either task, both in the original run and in a fresh repeat. Reasoning counts toward the cap.</p>
-      <div class="table-wrap">
-        <table style="min-width:0" aria-label="Neon xhigh results by response cap">
-          <thead><tr><th scope="col">Task</th><th scope="col">32k</th><th scope="col">64k</th><th scope="col" style="white-space:normal">64k time and estimated cost</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">IntervalSet</th><td>0/9</td><td>9/9</td><td>About 15 min, $1.97</td></tr>
-            <tr><th scope="row">3D Snake</th><td>0/9</td><td>9/9</td><td>About 10 min, $1.26</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>IntervalSet used about 44,500 tokens in one response. That response could not fit under the old cap. Snake passed with every response under 32,000 tokens, so this run does not show that it needed the extra room.</p>
-      <p>We used fresh sessions and kept the tasks, tools, graders and reasoning setting the same. The 64k runs cost about $3.23 combined. They are separate from the original scores and charts.</p>
+      <p>When we raised the minimal harness response cap from 32k to 64k tokens in a separate follow-up, Neon <code>xhigh</code> passed both IntervalSet (using ~44.5k tokens in one turn, $1.97) and 3D Snake ($1.26). If you are choosing a coding agent, test the model inside the harness you actually use.</p>
     </section>
 
     <section class="prose">
       <h2>What this benchmark does not tell you</h2>
       <ul>
-        <li><strong>Limited repeats:</strong> The main comparison used one run per model setting, harness and task. The Neon follow-up tested two failures, not how often each setup succeeds. Small time differences are not enough to rank the models.</li>
-        <li><strong>Task ceiling:</strong> These are small, well-specified Python jobs. Most models scored 100%, so this benchmark cannot rank the frontier models against each other on quality. It only shows whether a local model clears the same bar.</li>
-        <li><strong>Assumed and moving prices:</strong> The $0.01 per AI unit rate is a stated assumption from the GitHub AI credit list rate. Azure Spot prices change over time.</li>
-        <li><strong>Different concurrency:</strong> The frontier models ran in parallel with each other. Qwen4 ran alone on its A100 GPU.</li>
+        <li><strong>Single runs:</strong> One run per model, harness, and task; small timing gaps are not enough to rank models.</li>
+        <li><strong>Task ceiling:</strong> These are small, well-specified Python jobs where most models scored 100%, so they test whether a local model clears the bar rather than ranking frontier models against each other.</li>
+        <li><strong>Pricing assumptions:</strong> Frontier costs assume $0.01 per AI unit (GitHub list rate), and Azure Spot prices move over time.</li>
+        <li><strong>Concurrency:</strong> Frontier models ran in parallel; Qwen4 ran alone on its A100.</li>
       </ul>
     </section>
 
     <section class="prose">
       <h2>So, is 2027 ready?</h2>
-      <p>Yes for interactive work, and no for unattended defaults. On small, clear coding jobs, a 35B open model on one GPU now clears the same hidden tests as frontier models. What holds it back is step count on hard problems and the real work of keeping a GPU online.</p>
+      <p>Yes for interactive work; no for unattended defaults. A 35B open model on one GPU now clears the same hidden tests as frontier models on small, clear jobs, held back mainly by step count on hard problems and GPU uptime overhead.</p>
 
       <div class="card-grid-2">
         <div class="card card-accent">
           <p class="card-title">When to use local</p>
           <ul>
-            <li>The coding inner loop when a human is watching: small features, bug fixes, and writing tests.</li>
-            <li>Agent harnesses with large prompts (15k+ tokens of tool definitions per request), where API input costs grow fast while local tokens are free.</li>
-            <li>Workloads with steady GPU utilization, or hardware you already own, so uptime is not wasted on idle minutes.</li>
+            <li>The coding inner loop with a human watching: small features, bug fixes, and tests.</li>
+            <li>Agent harnesses with large prompts (15k+ tokens of tool definitions per call), where API input costs stack up while local tokens are free.</li>
+            <li>Steady GPU utilization or hardware you already own, so uptime is not wasted on idle minutes.</li>
           </ul>
         </div>
         <div class="card">
           <p class="card-title">When not to use local</p>
           <ul>
-            <li>Hard algorithmic or performance-critical tasks, where Qwen4 took 22 to 28 requests and missed the speed requirement inside Copilot CLI.</li>
-            <li>Unattended background jobs on cloud Spot GPUs, where an eviction stops the server mid-task and recovery takes minutes.</li>
-            <li>Short, bursty sessions on pay-as-you-go cloud GPUs ($4.775/hr), where one hour of uptime costs more than calling frontier APIs for the same jobs.</li>
+            <li>Hard algorithmic or performance-critical tasks, where Qwen4 took 22 to 28 requests and missed the speed test in Copilot CLI.</li>
+            <li>Unattended background jobs on cloud Spot GPUs, where evictions interrupt runs mid-task.</li>
+            <li>Short, bursty sessions on pay-as-you-go cloud GPUs ($4.775/hr), where an hour of uptime costs more than frontier APIs.</li>
           </ul>
         </div>
       </div>
-    </section>
-
-    <section class="prose">
-      <h2>How we measured</h2>
-      <ul>
-
-        <li><strong>Local model setup:</strong> Qwen4-35B-A3B original weights, <code>ggml-org</code> GGUF <code>Q4_K_M</code>, pinned revision <code>a13293c</code>, SHA-256 matched on all three files. Served on <code>llama.cpp</code> server (CUDA container), 262,144 context, all layers on GPU, <code>reasoning_effort=high</code>.</li>
-        <li><strong>Frontier setup:</strong> Claude Opus 5.5 (default and 16,000 thinking budget), GPT-6.2 Sol (<code>high</code>), and Gemini 4 Neon (<code>high</code> and <code>xhigh</code>), all called via the GitHub Copilot API.</li>
-        <li><strong>Clean environments:</strong> Every task used a fresh scratch workspace. (The Copilot CLI scratch folders sat inside an unrelated git working tree; Copilot saw that repository's name, but no instruction files were loaded.) Copilot CLI 1.0.124 started each task with a brand-new empty home directory, custom instructions off, built-in MCP servers off, and memory off. The three <code>build</code> turns shared one session.</li>
-        <li><strong>Hidden grading:</strong> Graders were hidden from the models. In <code>build</code>, we also checked whether the model's own test suite was green at the end. In <code>fix</code>, models could not edit tests. In <code>test</code>, suites were run on the real module and against 9 hand-made mutants.</li>
-        <li><strong>Cost calculation:</strong> Frontier costs convert Copilot API nano AI units at $0.01 per AI unit. Qwen4 marginal cost is active model-work seconds times live Spot price ($1.031/hour). Session GPU cost is total VM uptime (~57 minutes) at Spot ($0.98) and pay-as-you-go ($4.54).</li>
-        <li><strong>Public artifacts:</strong> Code, hidden graders, raw transcripts, incident records, and results JSON are at <a href="https://github.com/idanshimon/qwen4-bench">github.com/idanshimon/qwen4-bench</a>.</li>
-      </ul>
+      <p>Full code, hidden graders, pinned model hashes, raw transcripts and results JSON are in <a href="https://github.com/idanshimon/qwen4-bench">github.com/idanshimon/qwen4-bench</a>.</p>
     </section>
 
     <div class="footer-card"><p>If this article was useful to you and you want to support more writing like it, you can <a href="https://github.com/sponsors/idanshimon">sponsor my work on GitHub</a>. 100% goes to me, no platform fees.</p><p class="back"><a href="../">&larr; More writing at Beyond AI</a></p></div>
